@@ -13,9 +13,9 @@ patterns: change data capture (CDC); worker pool; cursor-based pagination
 
 # Design a News Aggregator
 
-Serves an infinitely scrolling, regional feed of articles from thousands of publishers in under 200 ms by collecting articles with priority-tiered pollers, pushing changes by CDC to workers that precompute feeds in a Redis sorted set, and paginating by monotonically increasing article ID.
+Serves an infinitely scrolling, regional feed of articles from thousands of publishers, with a feed load target under 200 ms. Priority-tiered pollers collect articles, CDC pushes changes to workers that precompute feeds in a Redis sorted set, and pagination uses a monotonically increasing article ID.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · change data capture (CDC) · message queue · worker pool · consistent hashing · sharding / partitioning · read replicas · replication & failover · object storage · CDN · WebSockets · scheduler / delayed jobs · cursor-based pagination
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · change data capture (CDC) · message queue · worker pool · consistent hashing · sharding / partitioning · read replicas · replication & failover · object storage · CDN · WebSockets · scheduler / delayed jobs · cursor-based pagination
 
 [![News Aggregator architecture diagram](../excalidraw/images/news-aggregator.png)](../excalidraw/images/news-aggregator.png)
 

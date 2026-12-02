@@ -3,7 +3,7 @@ title: Design an Ad Click Aggregator
 short: Ad Click Aggregator
 category: analytics
 board: ad-click-aggregator
-patterns: stream processing; batch processing (MapReduce); deduplication / exactly-once
+patterns: stream processing; batch processing (MapReduce); deduplication
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -13,9 +13,12 @@ patterns: stream processing; batch processing (MapReduce); deduplication / exact
 
 # Design an Ad Click Aggregator
 
+> [!NOTE]
+> Source: the problem framing and the design follow Hello Interview, [Ad Click Aggregator problem breakdown](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator) by Evan King.
+
 Redirects ad clicks synchronously while de-duplicating them with signed impression IDs, streams click events through an adsId-sharded queue into Flink for 1-minute aggregates in an OLAP database, and runs a daily Spark batch job over raw events in S3 feeding a reconciliation worker.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · event streaming (Kafka) · sharding / partitioning · stream processing · batch processing (MapReduce) · scheduler / delayed jobs · deduplication / exactly-once · object storage
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · event streaming · sharding / partitioning · stream processing · batch processing (MapReduce) · scheduler / delayed jobs · deduplication · object storage
 
 [![Ad Click Aggregator architecture diagram](../excalidraw/images/ad-click-aggregator.png)](../excalidraw/images/ad-click-aggregator.png)
 
@@ -104,7 +107,7 @@ Redirects ad clicks synchronously while de-duplicating them with signed impressi
 
 **Decision:** An ad impression ID is generated per impression; the Click Processor saves it to a cache that checks whether it already exists.
 
-**Why:** Written on the diagram: "generate ads impression id to avoid duplicates"; supports the idempotency-of-clicks requirement.
+**Why:** Written on the diagram: "generate ads impression id to avoid duplicates".
 
 ### Signed impression IDs
 

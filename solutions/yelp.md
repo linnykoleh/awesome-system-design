@@ -3,7 +3,7 @@ title: Design Yelp
 short: Yelp
 category: analytics
 board: yelp
-patterns: search index (inverted index); geospatial index (geohash / quadtree); read replicas
+patterns: search index; geospatial index; read replicas
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: search index (inverted index); geospatial index (geohash / quadtree); 
 
 A business search and review service where Postgres is the source of truth with read replicas, Elasticsearch fed by CDC handles location, text and category search, average ratings are updated as each review arrives, and a unique constraint enforces one review per user per business.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · read replicas · change data capture (CDC) · search index (inverted index) · geospatial index (geohash / quadtree) · denormalization · unique database constraint
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · read replicas · change data capture (CDC) · search index · geospatial index · denormalization · unique database constraint
 
 [![Yelp architecture diagram](../excalidraw/images/yelp.png)](../excalidraw/images/yelp.png)
 

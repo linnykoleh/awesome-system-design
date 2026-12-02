@@ -13,9 +13,9 @@ patterns: scheduler / delayed jobs; distributed lock; retries with backoff
 
 # Design a Job Scheduler
 
-Jobs are persisted in Postgres, a scheduler polls for jobs due in the next 5 minutes and pushes them to a delay-capable priority queue, and workers execute them at least once with a distributed lock, deduplication and retries with exponential backoff to reach 10K jobs per second.
+Jobs are persisted in Postgres, a scheduler polls for jobs due in the next 5 minutes and pushes them to a delay-capable priority queue, and workers execute them at least once with a distributed lock, deduplication and retries with exponential backoff; the target is 10K jobs per second.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · scheduler / delayed jobs · message queue · worker pool · distributed lock · retries with backoff · dead-letter queue · idempotency keys · deduplication / exactly-once
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · scheduler / delayed jobs · message queue · worker pool · distributed lock · retries with backoff · dead-letter queue · idempotency keys · deduplication
 
 [![Job Scheduler architecture diagram](../excalidraw/images/job-scheduler-service.png)](../excalidraw/images/job-scheduler-service.png)
 

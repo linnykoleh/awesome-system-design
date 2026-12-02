@@ -15,7 +15,7 @@ patterns: two-phase reservation (reserve -> confirm); saga; transactional outbox
 
 Learners search a ranked list of tutors (Elasticsearch candidates re-ranked with precomputed ML scores) and book lessons with no double booking, using materialized slot rows, a conditional UPDATE that puts slots on a time-limited hold, and a payment saga confirmed by signed webhooks, with an outbox feeding an event queue for indexing, notifications and the classroom.
 
-**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · search index (inverted index) · cache-aside cache · cache stampede protection · read replicas · transactional outbox · change data capture (CDC) · event streaming (Kafka) · sharding / partitioning · saga · idempotency keys · two-phase reservation (reserve -> confirm) · optimistic concurrency control · scheduler / delayed jobs · third-party payment integration (webhooks) · WebSockets · presence / heartbeats · object storage · pre-signed URLs · materialized time slots · WebRTC via third-party SFU
+**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization · search index · cache-aside cache · cache stampede protection · read replicas · transactional outbox · change data capture (CDC) · event streaming · sharding / partitioning · saga · idempotency keys · two-phase reservation (reserve -> confirm) · optimistic concurrency control · scheduler / delayed jobs · third-party payment integration · WebSockets · presence / heartbeats · object storage · pre-signed URLs · materialized time slots · WebRTC via third-party SFU
 
 [![Tutoring Marketplace architecture diagram](../excalidraw/images/tutoring_marketplace.png)](../excalidraw/images/tutoring_marketplace.png)
 
@@ -173,8 +173,6 @@ Learners search a ranked list of tutors (Elasticsearch candidates re-ranked with
 
 **Decision:** One transaction holds all requested slots (WHERE tutor\_id = :t AND start\_at = ANY(:slots) AND status = available); if the row count does not match, ROLLBACK and return 409 with the slots already taken; insert one lesson per slot and one payment for the total; one payment intent for the total; the webhook books all lessons and slots.
 
-**Why:** Written as SQL on the diagram (comments in Ukrainian, translated).
-
 ### Webhook confirmation transaction
 
 **Decision:** One transaction: UPDATE payment to succeeded only WHERE status='pending' (0 rows = already processed, exit); set all lessons of the payment from held to booked; set their slots from held to booked and clear hold\_expires\_at; insert an outbox event per lesson; COMMIT.
@@ -232,8 +230,6 @@ Learners search a ranked list of tutors (Elasticsearch candidates re-ranked with
 ### Security
 
 **Decision:** Per-resource authz (learner sees own lessons, tutor own calendar); PII minimized and cards never stored (PCI via provider); rate limit search & booking per user / IP and anti-scraping; webhook signature + idempotency; signed URLs for media.
-
-**Why:** Written security notes; meets the security NFR.
 
 ### Live classroom (follow-up)
 

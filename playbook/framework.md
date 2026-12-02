@@ -7,7 +7,7 @@
 # Interview framework
 
 > [!NOTE]
-> Source: the step order and the non-functional requirement prompts follow Hello Interview, System Design in a Hurry: Delivery Framework (text and diagram); the NFR slides and tables are from Mikhail Smarshchok, System Design for Interviews and Beyond; the '10 Mistakes' infographic is by Shalini Goyal (LinkedIn); the availability table is from Alex Xu, System Design Interview - An Insider's Guide, Vol. 1, ch. 2; the deep-dive component list probably follows the topic index of donnemartin/system-design-primer ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+> Source: the step order and the non-functional requirement prompts follow Hello Interview, System Design in a Hurry: Delivery Framework (text and diagram); the NFR slides and tables are from Mikhail Smarshchok, System Design for Interviews and Beyond; the '10 Mistakes' infographic is by Shalini Goyal (LinkedIn); the availability table is from Alex Xu, System Design Interview - An Insider's Guide, Vol. 1, ch. 2; the deep-dive component list probably follows the topic index of [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 ## System Design requirements
 

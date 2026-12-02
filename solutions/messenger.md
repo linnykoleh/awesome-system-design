@@ -15,7 +15,7 @@ patterns: WebSockets; pub/sub; connection registry (user -> server hash)
 
 A chat service for 1B users where stateful chat servers hold websocket connections, route messages to each other through Redis Pub/Sub using a user-to-server hash, keep an inbox table for offline delivery, and upload media straight to blob storage with pre-signed URLs.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · WebSockets · pub/sub · object storage · pre-signed URLs · chunked / multipart upload · presence / heartbeats · scheduler / delayed jobs · data retention / deletion (GDPR) · inbox table for offline delivery · connection registry (user -> server hash)
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · WebSockets · pub/sub · object storage · pre-signed URLs · chunked / multipart upload · presence / heartbeats · scheduler / delayed jobs · data retention / deletion · inbox table for offline delivery · connection registry (user -> server hash)
 
 [![Messenger architecture diagram](../excalidraw/images/messenger.png)](../excalidraw/images/messenger.png)
 

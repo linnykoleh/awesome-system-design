@@ -3,7 +3,7 @@ title: Design a Distributed Logging System
 short: Distributed Logging System
 category: analytics
 board: logging-system
-patterns: message queue; change data capture (CDC); search index (inverted index)
+patterns: message queue; change data capture (CDC); search index
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: message queue; change data capture (CDC); search index (inverted index
 
 Accepts log writes with \~10 ms latency through a queue into Cassandra hot storage, indexes them into Elasticsearch by CDC for range and sorted queries, and rotates week-old logs to cold storage.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · message queue · change data capture (CDC) · search index (inverted index) · cache-aside cache · data retention / deletion (GDPR)
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · message queue · change data capture (CDC) · search index · cache-aside cache · data retention / deletion
 
 [![Distributed Logging System architecture diagram](../excalidraw/images/logging-system.png)](../excalidraw/images/logging-system.png)
 

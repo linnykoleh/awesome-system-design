@@ -15,7 +15,7 @@ patterns: server-sent events (SSE); pub/sub; sharding / partitioning
 
 Comments on live videos where stateless comment services store each comment and publish it to Redis Pub/Sub partitioned by videoId, and stateful realtime servers subscribe only to the videos their viewers watch and push comments to them over Server-Sent Events.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · server-sent events (SSE) · pub/sub · sharding / partitioning · comment cache with TTL
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · server-sent events (SSE) · pub/sub · sharding / partitioning · comment cache with TTL
 
 [![Live Comments architecture diagram](../excalidraw/images/live-comments.png)](../excalidraw/images/live-comments.png)
 

@@ -3,7 +3,7 @@ title: Design Post Search
 short: Post Search
 category: analytics
 board: post-search
-patterns: search index (inverted index); change data capture (CDC); hot/cold storage tiering
+patterns: search index; change data capture (CDC); hot/cold storage tiering
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: search index (inverted index); change data capture (CDC); hot/cold sto
 
 Builds keyword search over posts without off-the-shelf search engines: post and like changes flow via CDC into Kafka, an ingestion service maintains a keyword-partitioned inverted index in Redis with like-sorted and time-sorted post lists, and the search service adds a 10-minute cache and cold storage for unpopular posts.
 
-**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · search index (inverted index) · change data capture (CDC) · event streaming (Kafka) · sharding / partitioning · cache-aside cache · object storage · write batching · hot/cold storage tiering
+**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization · search index · change data capture (CDC) · event streaming · sharding / partitioning · cache-aside cache · object storage · write batching · hot/cold storage tiering
 
 [![Post Search architecture diagram](../excalidraw/images/post-search.png)](../excalidraw/images/post-search.png)
 
@@ -116,7 +116,7 @@ Builds keyword search over posts without off-the-shelf search engines: post and 
 
 **Decision:** An inverted index in Redis keeps two lists per keyword: like:{keyword} -> PostId\[\] and time:{keyword} -> PostId\[\].
 
-**Why:** Written constraint forbids off-the-shelf search; the two lists match the requirement to sort results by likes or by time.
+**Why:** Written constraint forbids off-the-shelf search.
 
 ### Index updates via CDC
 

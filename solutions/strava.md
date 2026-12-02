@@ -15,7 +15,7 @@ patterns: top-K / heap; client-side offline buffering and sync; client polling
 
 An activity tracker that records GPS points on the device so it works offline, stores activities and routes behind one Activity Service, shares friends' activities by polling and ranks athletes with Redis sorted sets.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · top-K / heap · object storage · client-side offline buffering and sync · client polling · periodic aggregation job · hot/warm/cold storage tiering
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · top-K / heap · object storage · client-side offline buffering and sync · client polling · periodic aggregation job · hot/warm/cold storage tiering
 
 [![Strava architecture diagram](../excalidraw/images/strava.png)](../excalidraw/images/strava.png)
 
@@ -96,8 +96,6 @@ An activity tracker that records GPS points on the device so it works offline, s
 ### Recording the route
 
 **Decision:** The client records GPS coordinates at a constant interval (about 2 s for a ride, 5 s for a run) and sends them to the activity; the Activity Service updates the Route table and the distance field using the Haversine formula.
-
-**Why:** Written as the flow for viewing route, distance and time during an activity.
 
 ### Tracking while offline
 

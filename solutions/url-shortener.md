@@ -119,7 +119,7 @@ A read-heavy URL shortener that creates unique short codes from a Redis INCR glo
 
 **Decision:** Index the SQL DB; a B-tree index gives O(log n) lookups and a hash index O(1).
 
-**Why:** Lookup complexity of each index type, as written; which one is chosen is not stated.
+**Why:** Lookup complexity of each index type, as written.
 
 ### Global distribution
 

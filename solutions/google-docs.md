@@ -15,7 +15,7 @@ patterns: WebSockets; OT / CRDT; service discovery (ZooKeeper)
 
 Supports concurrent document editing over WebSockets by routing all editors of a document to a stateful Document Service (located via ZooKeeper) that orders and transforms edits with operational transformation, storing operations in Cassandra with a compaction service writing to blob storage.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · WebSockets · OT / CRDT · object storage · service discovery (ZooKeeper) · sticky sessions
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · WebSockets · OT / CRDT · object storage · service discovery (ZooKeeper) · sticky sessions
 
 [![Google Docs architecture diagram](../excalidraw/images/google-docs.png)](../excalidraw/images/google-docs.png)
 

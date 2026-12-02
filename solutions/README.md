@@ -6,7 +6,7 @@
 
 # Solutions
 
-Every solution follows the same template: requirements, estimates, core entities, API, data model, architecture and deep dives, with the full Excalidraw diagram and its editable source on each page.
+Every solution page uses the same layout (requirements, estimates, core entities, API, data model, architecture and deep dives) and shows the sections its board covers, with the full Excalidraw diagram and its editable source.
 
 These are classic system design interview questions, so public breakdowns of many of them exist elsewhere, for example on [Hello Interview](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).
 
@@ -22,18 +22,18 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><a href="alert-notification-system.md"><img src="../excalidraw/thumbnails/alert-notification-system.jpg" width="240" alt="Alert Notification System diagram"></a><br><a href="alert-notification-system.md"><b>Alert Notification System</b></a><br><sub>message queue · deduplication / exactly-once · escalation policy / on-call scheduling</sub></td>
-<td align="center" valign="top" width="33%"><a href="distributed-cache.md"><img src="../excalidraw/thumbnails/distributed-cache.jpg" width="240" alt="Distributed Cache diagram"></a><br><a href="distributed-cache.md"><b>Distributed Cache</b></a><br><sub>consistent hashing · LRU eviction (HashMap + linked list) · hot key replication with key suffixes</sub></td>
+<td align="center" valign="top" width="33%"><a href="alert-notification-system.md"><img src="../excalidraw/thumbnails/alert-notification-system.jpg" width="240" alt="Alert Notification System diagram"></a><br><a href="alert-notification-system.md"><b>Alert Notification System</b></a><br><sub>message queue · deduplication · escalation policy / on-call scheduling</sub></td>
+<td align="center" valign="top" width="33%"><a href="distributed-cache.md"><img src="../excalidraw/thumbnails/distributed-cache.jpg" width="240" alt="Distributed Cache diagram"></a><br><a href="distributed-cache.md"><b>Distributed Cache</b></a><br><sub>consistent hashing · LRU eviction · hot key replication with key suffixes</sub></td>
 <td align="center" valign="top" width="33%"><a href="ip-access-control-gateway.md"><img src="../excalidraw/thumbnails/ip-access-control-gateway.jpg" width="240" alt="IP Access Control Gateway diagram"></a><br><a href="ip-access-control-gateway.md"><b>IP Access Control Gateway</b></a><br><sub>cache-aside cache · distributed lock · cache warming and refresh-ahead</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="job-scheduler-service.md"><img src="../excalidraw/thumbnails/job-scheduler-service.jpg" width="240" alt="Job Scheduler diagram"></a><br><a href="job-scheduler-service.md"><b>Job Scheduler</b></a><br><sub>scheduler / delayed jobs · distributed lock · retries with backoff</sub></td>
-<td align="center" valign="top" width="33%"><a href="payment-system.md"><img src="../excalidraw/thumbnails/payment-system.jpg" width="240" alt="Payment System diagram"></a><br><a href="payment-system.md"><b>Payment System</b></a><br><sub>change data capture (CDC) · third-party payment integration (webhooks) · reconciliation of timed-out transactions</sub></td>
+<td align="center" valign="top" width="33%"><a href="payment-system.md"><img src="../excalidraw/thumbnails/payment-system.jpg" width="240" alt="Payment System diagram"></a><br><a href="payment-system.md"><b>Payment System</b></a><br><sub>change data capture (CDC) · third-party payment integration · reconciliation of timed-out transactions</sub></td>
 <td align="center" valign="top" width="33%"><a href="rate-limiter.md"><img src="../excalidraw/thumbnails/rate-limiter.jpg" width="240" alt="Rate Limiter diagram"></a><br><a href="rate-limiter.md"><b>Rate Limiter</b></a><br><sub>rate limiting · consistent hashing · atomic read-modify-write with Lua scripts</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="url-shortener.md"><img src="../excalidraw/thumbnails/url-shortener.jpg" width="240" alt="URL Shortener diagram"></a><br><a href="url-shortener.md"><b>URL Shortener</b></a><br><sub>global counter with base62 encoding · read-through cache (LRU) · read replicas</sub></td>
-<td align="center" valign="top" width="33%"><a href="delete-users-data.md"><img src="../excalidraw/thumbnails/delete-users-data.jpg" width="240" alt="User Data Deletion Service diagram"></a><br><a href="delete-users-data.md"><b>User Data Deletion Service</b></a><br><sub>pub/sub · idempotency keys · data retention / deletion (GDPR)</sub></td>
+<td align="center" valign="top" width="33%"><a href="delete-users-data.md"><img src="../excalidraw/thumbnails/delete-users-data.jpg" width="240" alt="User Data Deletion Service diagram"></a><br><a href="delete-users-data.md"><b>User Data Deletion Service</b></a><br><sub>pub/sub · idempotency keys · data retention / deletion</sub></td>
 <td align="center" valign="top" width="33%"><a href="web-crawler.md"><img src="../excalidraw/thumbnails/web-crawler.jpg" width="240" alt="Web Crawler diagram"></a><br><a href="web-crawler.md"><b>Web Crawler</b></a><br><sub>message queue · dead-letter queue · retries with backoff</sub></td>
 </tr>
 </table>
@@ -42,14 +42,14 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><a href="ad-click-aggregator.md"><img src="../excalidraw/thumbnails/ad-click-aggregator.jpg" width="240" alt="Ad Click Aggregator diagram"></a><br><a href="ad-click-aggregator.md"><b>Ad Click Aggregator</b></a><br><sub>stream processing · batch processing (MapReduce) · deduplication / exactly-once</sub></td>
-<td align="center" valign="top" width="33%"><a href="logging-system.md"><img src="../excalidraw/thumbnails/logging-system.jpg" width="240" alt="Distributed Logging System diagram"></a><br><a href="logging-system.md"><b>Distributed Logging System</b></a><br><sub>message queue · change data capture (CDC) · search index (inverted index)</sub></td>
+<td align="center" valign="top" width="33%"><a href="ad-click-aggregator.md"><img src="../excalidraw/thumbnails/ad-click-aggregator.jpg" width="240" alt="Ad Click Aggregator diagram"></a><br><a href="ad-click-aggregator.md"><b>Ad Click Aggregator</b></a><br><sub>stream processing · batch processing (MapReduce) · deduplication</sub></td>
+<td align="center" valign="top" width="33%"><a href="logging-system.md"><img src="../excalidraw/thumbnails/logging-system.jpg" width="240" alt="Distributed Logging System diagram"></a><br><a href="logging-system.md"><b>Distributed Logging System</b></a><br><sub>message queue · change data capture (CDC) · search index</sub></td>
 <td align="center" valign="top" width="33%"><a href="metrics-monitoring.md"><img src="../excalidraw/thumbnails/metrics-monitoring.jpg" width="240" alt="Metrics Monitoring System diagram"></a><br><a href="metrics-monitoring.md"><b>Metrics Monitoring System</b></a><br><sub>time-series storage · stream processing · rollup / downsampling</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="post-search.md"><img src="../excalidraw/thumbnails/post-search.jpg" width="240" alt="Post Search diagram"></a><br><a href="post-search.md"><b>Post Search</b></a><br><sub>search index (inverted index) · change data capture (CDC) · hot/cold storage tiering</sub></td>
+<td align="center" valign="top" width="33%"><a href="post-search.md"><img src="../excalidraw/thumbnails/post-search.jpg" width="240" alt="Post Search diagram"></a><br><a href="post-search.md"><b>Post Search</b></a><br><sub>search index · change data capture (CDC) · hot/cold storage tiering</sub></td>
 <td align="center" valign="top" width="33%"><a href="top-k.md"><img src="../excalidraw/thumbnails/top-k.jpg" width="240" alt="Top K Most Viewed Videos diagram"></a><br><a href="top-k.md"><b>Top K Most Viewed Videos</b></a><br><sub>stream processing · sharding / partitioning · pre-aggregation by time window</sub></td>
-<td align="center" valign="top" width="33%"><a href="yelp.md"><img src="../excalidraw/thumbnails/yelp.jpg" width="240" alt="Yelp diagram"></a><br><a href="yelp.md"><b>Yelp</b></a><br><sub>search index (inverted index) · geospatial index (geohash / quadtree) · read replicas</sub></td>
+<td align="center" valign="top" width="33%"><a href="yelp.md"><img src="../excalidraw/thumbnails/yelp.jpg" width="240" alt="Yelp diagram"></a><br><a href="yelp.md"><b>Yelp</b></a><br><sub>search index · geospatial index · read replicas</sub></td>
 </tr>
 </table>
 
@@ -63,7 +63,7 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="strava.md"><img src="../excalidraw/thumbnails/strava.jpg" width="240" alt="Strava diagram"></a><br><a href="strava.md"><b>Strava</b></a><br><sub>top-K / heap · client-side offline buffering and sync · client polling</sub></td>
-<td align="center" valign="top" width="33%"><a href="tinder.md"><img src="../excalidraw/thumbnails/tinder.jpg" width="240" alt="Tinder diagram"></a><br><a href="tinder.md"><b>Tinder</b></a><br><sub>atomic match check in Redis · write-optimized store (Cassandra LSM) · search index (inverted index)</sub></td>
+<td align="center" valign="top" width="33%"><a href="tinder.md"><img src="../excalidraw/thumbnails/tinder.jpg" width="240" alt="Tinder diagram"></a><br><a href="tinder.md"><b>Tinder</b></a><br><sub>atomic match check in Redis · write-optimized store (Cassandra) · search index</sub></td>
 <td align="center" valign="top" width="33%"><a href="youtube.md"><img src="../excalidraw/thumbnails/youtube.jpg" width="240" alt="YouTube diagram"></a><br><a href="youtube.md"><b>YouTube</b></a><br><sub>pre-signed URLs · media transcoding pipeline · adaptive bitrate streaming (HLS/DASH)</sub></td>
 </tr>
 </table>
@@ -87,7 +87,7 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><a href="dropbox.md"><img src="../excalidraw/thumbnails/dropbox.jpg" width="240" alt="Dropbox diagram"></a><br><a href="dropbox.md"><b>Dropbox</b></a><br><sub>pre-signed URLs · chunked / multipart upload · event streaming (Kafka)</sub></td>
+<td align="center" valign="top" width="33%"><a href="dropbox.md"><img src="../excalidraw/thumbnails/dropbox.jpg" width="240" alt="Dropbox diagram"></a><br><a href="dropbox.md"><b>Dropbox</b></a><br><sub>pre-signed URLs · chunked / multipart upload · event streaming</sub></td>
 <td align="center" valign="top" width="33%"><a href="google-docs.md"><img src="../excalidraw/thumbnails/google-docs.jpg" width="240" alt="Google Docs diagram"></a><br><a href="google-docs.md"><b>Google Docs</b></a><br><sub>WebSockets · OT / CRDT · service discovery (ZooKeeper)</sub></td>
 <td align="center" valign="top" width="33%"><a href="leetcode.md"><img src="../excalidraw/thumbnails/leetcode.jpg" width="240" alt="LeetCode diagram"></a><br><a href="leetcode.md"><b>LeetCode</b></a><br><sub>sandboxed code execution (containers) · message queue · sorted-set leaderboard (Redis)</sub></td>
 </tr>
@@ -104,12 +104,12 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 <tr>
 <td align="center" valign="top" width="33%"><a href="local-delivery-service.md"><img src="../excalidraw/thumbnails/local-delivery-service.jpg" width="240" alt="Local Delivery Service diagram"></a><br><a href="local-delivery-service.md"><b>Local Delivery Service</b></a><br><sub>sharding / partitioning · read replicas · third-party travel-time API</sub></td>
 <td align="center" valign="top" width="33%"><a href="mcdonalds.md"><img src="../excalidraw/thumbnails/mcdonalds.jpg" width="240" alt="McDonald&#x27;s Order Tracking diagram"></a><br><a href="mcdonalds.md"><b>McDonald&#x27;s Order Tracking</b></a><br><sub>transactional outbox · change data capture (CDC) · server-sent events (SSE)</sub></td>
-<td align="center" valign="top" width="33%"><a href="online-auction.md"><img src="../excalidraw/thumbnails/online-auction.jpg" width="240" alt="Online Auction diagram"></a><br><a href="online-auction.md"><b>Online Auction</b></a><br><sub>event streaming (Kafka) · pessimistic locking · server-sent events (SSE)</sub></td>
+<td align="center" valign="top" width="33%"><a href="online-auction.md"><img src="../excalidraw/thumbnails/online-auction.jpg" width="240" alt="Online Auction diagram"></a><br><a href="online-auction.md"><b>Online Auction</b></a><br><sub>event streaming · pessimistic locking · server-sent events (SSE)</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="ticketmaster.md"><img src="../excalidraw/thumbnails/ticketmaster.jpg" width="240" alt="Ticketmaster diagram"></a><br><a href="ticketmaster.md"><b>Ticketmaster</b></a><br><sub>distributed lock · two-phase reservation (reserve -&gt; confirm) · virtual waiting queue</sub></td>
 <td align="center" valign="top" width="33%"><a href="tutoring-marketplace.md"><img src="../excalidraw/thumbnails/tutoring-marketplace.jpg" width="240" alt="Tutoring Marketplace diagram"></a><br><a href="tutoring-marketplace.md"><b>Tutoring Marketplace</b></a><br><sub>two-phase reservation (reserve -&gt; confirm) · saga · transactional outbox</sub></td>
-<td align="center" valign="top" width="33%"><a href="uber.md"><img src="../excalidraw/thumbnails/uber.jpg" width="240" alt="Uber diagram"></a><br><a href="uber.md"><b>Uber</b></a><br><sub>geospatial index (geohash / quadtree) · distributed lock · message queue</sub></td>
+<td align="center" valign="top" width="33%"><a href="uber.md"><img src="../excalidraw/thumbnails/uber.jpg" width="240" alt="Uber diagram"></a><br><a href="uber.md"><b>Uber</b></a><br><sub>geospatial index · distributed lock · message queue</sub></td>
 </tr>
 </table>
 
@@ -123,14 +123,14 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | --- | --- | --- |
 | rate limiting | 35 | [Alert Notification System](alert-notification-system.md), [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [URL Shortener](url-shortener.md), [User Data Deletion Service](delete-users-data.md), [Web Crawler](web-crawler.md), [Ad Click Aggregator](ad-click-aggregator.md), [Distributed Logging System](logging-system.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Yelp](yelp.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [Strava](strava.md), [Tinder](tinder.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [LeetCode](leetcode.md), [Miro](miro.md), [Local Delivery Service](local-delivery-service.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
 | API gateway | 34 | [Alert Notification System](alert-notification-system.md), [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [URL Shortener](url-shortener.md), [User Data Deletion Service](delete-users-data.md), [Ad Click Aggregator](ad-click-aggregator.md), [Distributed Logging System](logging-system.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Yelp](yelp.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [Strava](strava.md), [Tinder](tinder.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [LeetCode](leetcode.md), [Miro](miro.md), [Local Delivery Service](local-delivery-service.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
-| authentication & authorization (JWT/OAuth) | 33 | [Alert Notification System](alert-notification-system.md), [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [User Data Deletion Service](delete-users-data.md), [Ad Click Aggregator](ad-click-aggregator.md), [Distributed Logging System](logging-system.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Yelp](yelp.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [Strava](strava.md), [Tinder](tinder.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [LeetCode](leetcode.md), [Miro](miro.md), [Local Delivery Service](local-delivery-service.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
+| authentication & authorization | 33 | [Alert Notification System](alert-notification-system.md), [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [User Data Deletion Service](delete-users-data.md), [Ad Click Aggregator](ad-click-aggregator.md), [Distributed Logging System](logging-system.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Yelp](yelp.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [Strava](strava.md), [Tinder](tinder.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [LeetCode](leetcode.md), [Miro](miro.md), [Local Delivery Service](local-delivery-service.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
 | load balancer | 33 | [Alert Notification System](alert-notification-system.md), [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [URL Shortener](url-shortener.md), [User Data Deletion Service](delete-users-data.md), [Ad Click Aggregator](ad-click-aggregator.md), [Distributed Logging System](logging-system.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Yelp](yelp.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [Strava](strava.md), [Tinder](tinder.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [LeetCode](leetcode.md), [Miro](miro.md), [Local Delivery Service](local-delivery-service.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
 | sharding / partitioning | 17 | [Alert Notification System](alert-notification-system.md), [Distributed Cache](distributed-cache.md), [Payment System](payment-system.md), [Rate Limiter](rate-limiter.md), [URL Shortener](url-shortener.md), [Web Crawler](web-crawler.md), [Ad Click Aggregator](ad-click-aggregator.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [Live Comments](live-comments.md), [Dropbox](dropbox.md), [Local Delivery Service](local-delivery-service.md), [Online Auction](online-auction.md), [Tutoring Marketplace](tutoring-marketplace.md), [Uber](uber.md) |
 | object storage | 14 | [Payment System](payment-system.md), [Web Crawler](web-crawler.md), [Ad Click Aggregator](ad-click-aggregator.md), [Post Search](post-search.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [Strava](strava.md), [YouTube](youtube.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md), [Dropbox](dropbox.md), [Google Docs](google-docs.md), [Miro](miro.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | message queue | 13 | [Alert Notification System](alert-notification-system.md), [Job Scheduler](job-scheduler-service.md), [User Data Deletion Service](delete-users-data.md), [Web Crawler](web-crawler.md), [Distributed Logging System](logging-system.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [YouTube](youtube.md), [ChatGPT](chatgpt.md), [LeetCode](leetcode.md), [Online Auction](online-auction.md), [Uber](uber.md) |
 | scheduler / delayed jobs | 11 | [Alert Notification System](alert-notification-system.md), [Distributed Cache](distributed-cache.md), [Job Scheduler](job-scheduler-service.md), [Ad Click Aggregator](ad-click-aggregator.md), [Metrics Monitoring System](metrics-monitoring.md), [Top K Most Viewed Videos](top-k.md), [News Aggregator](news-aggregator.md), [Tinder](tinder.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | change data capture (CDC) | 10 | [Alert Notification System](alert-notification-system.md), [Payment System](payment-system.md), [Distributed Logging System](logging-system.md), [Post Search](post-search.md), [Yelp](yelp.md), [News Aggregator](news-aggregator.md), [Tinder](tinder.md), [McDonald's Order Tracking](mcdonalds.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
-| event streaming (Kafka) | 10 | [Payment System](payment-system.md), [Ad Click Aggregator](ad-click-aggregator.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Dropbox](dropbox.md), [Miro](miro.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Tutoring Marketplace](tutoring-marketplace.md) |
+| event streaming | 10 | [Payment System](payment-system.md), [Ad Click Aggregator](ad-click-aggregator.md), [Metrics Monitoring System](metrics-monitoring.md), [Post Search](post-search.md), [Top K Most Viewed Videos](top-k.md), [Dropbox](dropbox.md), [Miro](miro.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | worker pool | 10 | [Job Scheduler](job-scheduler-service.md), [Web Crawler](web-crawler.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [ChatGPT](chatgpt.md), [Online Chess](online-chess.md), [LeetCode](leetcode.md), [Miro](miro.md), [McDonald's Order Tracking](mcdonalds.md) |
 | CDN | 9 | [URL Shortener](url-shortener.md), [Post Search](post-search.md), [Instagram](instagram.md), [News Aggregator](news-aggregator.md), [News Feed](news-feed.md), [YouTube](youtube.md), [Miro](miro.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | pub/sub | 8 | [User Data Deletion Service](delete-users-data.md), [Group Messenger](messenger-group.md), [Live Comments](live-comments.md), [Messenger](messenger.md), [Online Chess](online-chess.md), [Miro](miro.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md) |
@@ -138,13 +138,13 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | pre-signed URLs | 7 | [Instagram](instagram.md), [YouTube](youtube.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md), [Dropbox](dropbox.md), [Miro](miro.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | chunked / multipart upload | 6 | [Instagram](instagram.md), [YouTube](youtube.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md), [Dropbox](dropbox.md), [Miro](miro.md) |
 | read replicas | 6 | [Distributed Cache](distributed-cache.md), [URL Shortener](url-shortener.md), [Yelp](yelp.md), [News Aggregator](news-aggregator.md), [Local Delivery Service](local-delivery-service.md), [Tutoring Marketplace](tutoring-marketplace.md) |
-| search index (inverted index) | 6 | [Distributed Logging System](logging-system.md), [Post Search](post-search.md), [Yelp](yelp.md), [Tinder](tinder.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
-| cache-aside cache | 5 | [IP Access Control Gateway](ip-access-control-gateway.md), [Distributed Logging System](logging-system.md), [Post Search](post-search.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
+| search index | 6 | [Distributed Logging System](logging-system.md), [Post Search](post-search.md), [Yelp](yelp.md), [Tinder](tinder.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | server-sent events (SSE) | 5 | [ChatGPT](chatgpt.md), [Live Comments](live-comments.md), [McDonald's Order Tracking](mcdonalds.md), [Online Auction](online-auction.md), [Ticketmaster](ticketmaster.md) |
-| data retention / deletion (GDPR) | 4 | [User Data Deletion Service](delete-users-data.md), [Distributed Logging System](logging-system.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md) |
-| deduplication / exactly-once | 4 | [Alert Notification System](alert-notification-system.md), [Job Scheduler](job-scheduler-service.md), [Web Crawler](web-crawler.md), [Ad Click Aggregator](ad-click-aggregator.md) |
+| cache-aside cache | 4 | [IP Access Control Gateway](ip-access-control-gateway.md), [Distributed Logging System](logging-system.md), [Post Search](post-search.md), [Tutoring Marketplace](tutoring-marketplace.md) |
+| data retention / deletion | 4 | [User Data Deletion Service](delete-users-data.md), [Distributed Logging System](logging-system.md), [Group Messenger](messenger-group.md), [Messenger](messenger.md) |
+| deduplication | 4 | [Alert Notification System](alert-notification-system.md), [Job Scheduler](job-scheduler-service.md), [Web Crawler](web-crawler.md), [Ad Click Aggregator](ad-click-aggregator.md) |
 | distributed lock | 4 | [IP Access Control Gateway](ip-access-control-gateway.md), [Job Scheduler](job-scheduler-service.md), [Ticketmaster](ticketmaster.md), [Uber](uber.md) |
-| third-party payment integration (webhooks) | 4 | [Payment System](payment-system.md), [McDonald's Order Tracking](mcdonalds.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
+| third-party payment integration | 4 | [Payment System](payment-system.md), [McDonald's Order Tracking](mcdonalds.md), [Ticketmaster](ticketmaster.md), [Tutoring Marketplace](tutoring-marketplace.md) |
 | consistent hashing | 3 | [Distributed Cache](distributed-cache.md), [Rate Limiter](rate-limiter.md), [News Aggregator](news-aggregator.md) |
 | dead-letter queue | 3 | [Alert Notification System](alert-notification-system.md), [Job Scheduler](job-scheduler-service.md), [Web Crawler](web-crawler.md) |
 | denormalization | 3 | [Yelp](yelp.md), [News Feed](news-feed.md), [Online Auction](online-auction.md) |
@@ -156,7 +156,7 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | client polling | 2 | [Strava](strava.md), [LeetCode](leetcode.md) |
 | fan-out on read | 2 | [Instagram](instagram.md), [News Feed](news-feed.md) |
 | fan-out on write | 2 | [Instagram](instagram.md), [News Feed](news-feed.md) |
-| geospatial index (geohash / quadtree) | 2 | [Yelp](yelp.md), [Uber](uber.md) |
+| geospatial index | 2 | [Yelp](yelp.md), [Uber](uber.md) |
 | media transcoding pipeline | 2 | [Instagram](instagram.md), [YouTube](youtube.md) |
 | OT / CRDT | 2 | [Google Docs](google-docs.md), [Miro](miro.md) |
 | retries with backoff | 2 | [Job Scheduler](job-scheduler-service.md), [Web Crawler](web-crawler.md) |
@@ -166,7 +166,7 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | write batching | 2 | [Distributed Cache](distributed-cache.md), [Post Search](post-search.md) |
 
 <details>
-<summary>Patterns used by a single solution (61)</summary>
+<summary>Patterns used by a single solution (62)</summary>
 
 | Pattern | Used in | Solutions |
 | --- | --- | --- |
@@ -198,7 +198,8 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | inbox table for offline delivery | 1 | [Messenger](messenger.md) |
 | LLM inference serving | 1 | [ChatGPT](chatgpt.md) |
 | long polling | 1 | [McDonald's Order Tracking](mcdonalds.md) |
-| LRU eviction (HashMap + linked list) | 1 | [Distributed Cache](distributed-cache.md) |
+| LRU cache | 1 | [Ticketmaster](ticketmaster.md) |
+| LRU eviction | 1 | [Distributed Cache](distributed-cache.md) |
 | materialized time slots | 1 | [Tutoring Marketplace](tutoring-marketplace.md) |
 | observability (metrics, logs, alerts) | 1 | [Metrics Monitoring System](metrics-monitoring.md) |
 | offline inbox | 1 | [Group Messenger](messenger-group.md) |
@@ -230,7 +231,7 @@ Earlier designs by the author: [Calendar data model](../case-studies/calendar-da
 | unique database constraint | 1 | [Yelp](yelp.md) |
 | virtual waiting queue | 1 | [Ticketmaster](ticketmaster.md) |
 | WebRTC via third-party SFU | 1 | [Tutoring Marketplace](tutoring-marketplace.md) |
-| write-optimized store (Cassandra LSM) | 1 | [Tinder](tinder.md) |
+| write-optimized store (Cassandra) | 1 | [Tinder](tinder.md) |
 
 </details>
 

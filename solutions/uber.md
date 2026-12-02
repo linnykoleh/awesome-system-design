@@ -3,7 +3,7 @@ title: Design Uber
 short: Uber
 category: marketplaces
 board: uber
-patterns: geospatial index (geohash / quadtree); distributed lock; message queue
+patterns: geospatial index; distributed lock; message queue
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -13,9 +13,9 @@ patterns: geospatial index (geohash / quadtree); distributed lock; message queue
 
 # Design Uber
 
-Gives riders a fare estimate and matches them with a driver in under a minute by queueing ride requests per region, finding nearby drivers in a Redis geohash cache updated every 5 s, and locking each driver in Redis so a ride and a driver match one-to-one.
+Gives riders a fare estimate and matches them with a driver, with a matching target under a minute. Ride requests are queued per region, nearby drivers are found in a Redis geohash cache updated every 5 s, and each driver is locked in Redis while a request is sent to them.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · message queue · sharding / partitioning · geospatial index (geohash / quadtree) · distributed lock · push notifications (APN, Firebase)
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · message queue · sharding / partitioning · geospatial index · distributed lock · push notifications (APN, Firebase)
 
 [![Uber architecture diagram](../excalidraw/images/uber.png)](../excalidraw/images/uber.png)
 
@@ -119,8 +119,6 @@ Gives riders a fare estimate and matches them with a driver in under a minute by
 ### Consistency of matching
 
 **Decision:** Never send more than one request at a time for a given ride, and never send any driver more than one request at a time; lock the driver in Redis with SET driverId True EXPIRE 5s (atomic ride booking)
-
-**Why:** Matches the 'ride to driver is 1:1' requirement.
 
 ### Matching loop
 

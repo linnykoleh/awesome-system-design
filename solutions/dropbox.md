@@ -3,7 +3,7 @@ title: Design Dropbox
 short: Dropbox
 category: collaboration
 board: dropbox
-patterns: pre-signed URLs; chunked / multipart upload; event streaming (Kafka)
+patterns: pre-signed URLs; chunked / multipart upload; event streaming
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: pre-signed URLs; chunked / multipart upload; event streaming (Kafka)
 
 A file storage and sync service where clients upload and download files in resumable chunks directly to S3 through pre-signed URLs, while a file service keeps metadata in a database and publishes change events that a sync service turns into getChanges() for other devices.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · object storage · pre-signed URLs · chunked / multipart upload · event streaming (Kafka) · sharding / partitioning
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · object storage · pre-signed URLs · chunked / multipart upload · event streaming · sharding / partitioning
 
 [![Dropbox architecture diagram](../excalidraw/images/dropbox.png)](../excalidraw/images/dropbox.png)
 

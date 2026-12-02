@@ -3,7 +3,7 @@ title: Design Tinder
 short: Tinder
 category: social
 board: tinder
-patterns: atomic match check in Redis; write-optimized store (Cassandra LSM); search index (inverted index)
+patterns: atomic match check in Redis; write-optimized store (Cassandra); search index
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: atomic match check in Redis; write-optimized store (Cassandra LSM); se
 
 A swipe-based dating app that writes swipes to Cassandra for high write throughput, detects matches atomically in a Redis swipe cache, serves profile stacks precomputed nightly in Redis plus Elasticsearch fed by CDC, and notifies matches through APN or FCM.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · saga · change data capture (CDC) · search index (inverted index) · scheduler / delayed jobs · precomputed results cache (nightly) · atomic match check in Redis · push notifications (APNs/FCM) · write-optimized store (Cassandra LSM)
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · saga · change data capture (CDC) · search index · scheduler / delayed jobs · precomputed results cache (nightly) · atomic match check in Redis · push notifications (APNs/FCM) · write-optimized store (Cassandra)
 
 [![Tinder architecture diagram](../excalidraw/images/tinder.png)](../excalidraw/images/tinder.png)
 

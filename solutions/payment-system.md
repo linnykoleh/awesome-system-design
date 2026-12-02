@@ -3,7 +3,7 @@ title: Design a Payment System
 short: Payment System
 category: infrastructure
 board: payment-system
-patterns: change data capture (CDC); third-party payment integration (webhooks); reconciliation of timed-out transactions
+patterns: change data capture (CDC); third-party payment integration; reconciliation of timed-out transactions
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: change data capture (CDC); third-party payment integration (webhooks);
 
 A payment system where merchants create payment intents and submit card transactions through signed requests, transactions go to external card networks over a secure private protocol, state lives in an ACID Postgres database sharded by merchantId, and CDC into Kafka drives audit storage, reconciliation of timed-out transactions and merchant webhooks.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · sharding / partitioning · change data capture (CDC) · event streaming (Kafka) · third-party payment integration (webhooks) · object storage · request signing (HMAC-SHA256) · IFrame + asymmetric encryption for card data · reconciliation of timed-out transactions · immutable audit log
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · sharding / partitioning · change data capture (CDC) · event streaming · third-party payment integration · object storage · request signing (HMAC-SHA256) · IFrame + asymmetric encryption for card data · reconciliation of timed-out transactions · immutable audit log
 
 [![Payment System architecture diagram](../excalidraw/images/payment-system.png)](../excalidraw/images/payment-system.png)
 

@@ -15,7 +15,7 @@ patterns: pre-signed URLs; media transcoding pipeline; adaptive bitrate streamin
 
 A video upload and streaming service where clients upload large videos in chunks straight to blob storage with pre-signed URLs, an upload notification queues a transcoding service that fans out to per-resolution transcoders and audio, and viewers stream from blob storage behind a CDN using HLS, DASH or MSS.
 
-**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · object storage · pre-signed URLs · chunked / multipart upload · message queue · media transcoding pipeline · adaptive bitrate streaming (HLS/DASH)
+**Patterns:** CDN · API gateway · load balancer · rate limiting · authentication & authorization · object storage · pre-signed URLs · chunked / multipart upload · message queue · media transcoding pipeline · adaptive bitrate streaming (HLS/DASH)
 
 [![YouTube architecture diagram](../excalidraw/images/youtube.png)](../excalidraw/images/youtube.png)
 

@@ -15,7 +15,7 @@ patterns: sharding / partitioning; read replicas; third-party travel-time API
 
 Lets users find items deliverable within one hour by resolving nearby distribution centers (cached, with travel time from a third-party service) and checking their inventory, and places orders with atomic transactions on the leader of a region-partitioned ACID database so two users cannot order the same item.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · read replicas · sharding / partitioning · in-service cache of distribution centers · third-party travel-time API
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · read replicas · sharding / partitioning · in-service cache of distribution centers · third-party travel-time API
 
 [![Local Delivery Service architecture diagram](../excalidraw/images/local-delivery-service.png)](../excalidraw/images/local-delivery-service.png)
 

@@ -15,7 +15,7 @@ patterns: fan-out on write; fan-out on read; denormalization
 
 A news feed that precomputes each user's feed into a Redis cache through a post-creation queue and feed workers, and merges celebrity posts in at read time.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · CDN · message queue · worker pool · fan-out on write · fan-out on read · denormalization
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · CDN · message queue · worker pool · fan-out on write · fan-out on read · denormalization
 
 [![News Feed architecture diagram](../excalidraw/images/news-feed.png)](../excalidraw/images/news-feed.png)
 

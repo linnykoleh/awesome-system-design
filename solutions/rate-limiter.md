@@ -13,9 +13,12 @@ patterns: rate limiting; consistent hashing; atomic read-modify-write with Lua s
 
 # Design a Rate Limiter
 
-Checks configurable per-client limits for 1M rps in about 10 ms by running a token-bucket rate limiter inside the API gateway, backed by 20 Redis instances sharded with consistent hashing and updated atomically with Lua scripts.
+> [!NOTE]
+> Source: the problem framing and much of the design follow Hello Interview, [Distributed Rate Limiter problem breakdown](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter); the pasted fixed window, sliding window and token bucket figures are from that breakdown.
 
-**Patterns:** rate limiting · API gateway · load balancer · authentication & authorization (JWT/OAuth) · consistent hashing · sharding / partitioning · atomic read-modify-write with Lua scripts · distributed configuration (Zookeeper/etcd)
+Checks configurable per-client limits, with targets of 1M rps and about 10 ms per check, using a token-bucket rate limiter inside the API gateway, backed by 20 Redis instances sharded with consistent hashing and updated atomically with Lua scripts.
+
+**Patterns:** rate limiting · API gateway · load balancer · authentication & authorization · consistent hashing · sharding / partitioning · atomic read-modify-write with Lua scripts · distributed configuration (Zookeeper/etcd)
 
 [![Rate Limiter architecture diagram](../excalidraw/images/rate-limiter.png)](../excalidraw/images/rate-limiter.png)
 
@@ -106,8 +109,6 @@ Checks configurable per-client limits for 1M rps in about 10 ms by running a tok
 ### High availability and fault tolerance
 
 **Decision:** Options: fail open (allow all requests as if rate limiting was disabled) or fail close (reject all with HTTP 503 or 429)
-
-**Why:** The diagram lists both options without picking one.
 
 ### Latency overhead
 

@@ -15,7 +15,7 @@ patterns: sandboxed code execution (containers); message queue; sorted-set leade
 
 An online coding judge where users browse problems, submit code that runs in isolated per-language Docker containers fed from a fairness queue, and follow near-realtime competition leaderboards kept in a Redis sorted set.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · message queue · worker pool · sandboxed code execution (containers) · client polling · sorted-set leaderboard (Redis)
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · message queue · worker pool · sandboxed code execution (containers) · client polling · sorted-set leaderboard (Redis)
 
 [![LeetCode architecture diagram](../excalidraw/images/leetcode.png)](../excalidraw/images/leetcode.png)
 
@@ -106,7 +106,7 @@ An online coding judge where users browse problems, submit code that runs in iso
 
 **Decision:** Docker containers with a runtime per language (Java, Python, JavaScript); options considered: VM machines, Docker containers, AWS lambdas.
 
-**Why:** Containers give a fully isolated environment to run code; the diagram does not compare the three options.
+**Why:** Containers give a fully isolated environment to run code.
 
 ### Security of code execution
 

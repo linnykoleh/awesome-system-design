@@ -15,7 +15,7 @@ patterns: transactional outbox; change data capture (CDC); server-sent events (S
 
 Order placement and live status for kiosk and mobile clients: orders go through Kafka to payment workers, state changes leave the database through a transactional outbox and Debezium CDC, and reach clients either over SSE or by long polling backed by Redis Pub/Sub.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · event streaming (Kafka) · worker pool · third-party payment integration (webhooks) · transactional outbox · change data capture (CDC) · server-sent events (SSE) · long polling · pub/sub
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · event streaming · worker pool · third-party payment integration · transactional outbox · change data capture (CDC) · server-sent events (SSE) · long polling · pub/sub
 
 [![McDonald's Order Tracking architecture diagram](../excalidraw/images/mcdonalds.png)](../excalidraw/images/mcdonalds.png)
 

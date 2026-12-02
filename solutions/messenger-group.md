@@ -15,7 +15,7 @@ patterns: WebSockets; pub/sub; offline inbox
 
 Stateful chat servers hold users' WebSocket connections and route messages to each other through Redis Pub/Sub channels, using a Redis user\_connections hash to find the recipient's server and an Inbox table for durability while users are offline; media goes to blob storage through pre-signed URLs.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · WebSockets · pub/sub · presence / heartbeats · object storage · pre-signed URLs · chunked / multipart upload · scheduler / delayed jobs · data retention / deletion (GDPR) · sticky sessions · offline inbox
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · WebSockets · pub/sub · presence / heartbeats · object storage · pre-signed URLs · chunked / multipart upload · scheduler / delayed jobs · data retention / deletion · sticky sessions · offline inbox
 
 [![Group Messenger architecture diagram](../excalidraw/images/messenger-group.png)](../excalidraw/images/messenger-group.png)
 

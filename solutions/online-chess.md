@@ -15,7 +15,7 @@ patterns: WebSockets; stateful authoritative game server; sorted-set ranking (Re
 
 A realtime chess platform where a stateless matchmaking service and workers pair players from a shared Redis pool, and stateful game services own the authoritative game state, push moves over websockets, coordinate through Redis Pub/Sub per game and update player ratings when a game ends.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · WebSockets · pub/sub · worker pool · atomic claim of queued requests (Redis) · sorted-set ranking (Redis) · stateful authoritative game server
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · WebSockets · pub/sub · worker pool · atomic claim of queued requests (Redis) · sorted-set ranking (Redis) · stateful authoritative game server
 
 [![Online Chess architecture diagram](../excalidraw/images/online-chess.png)](../excalidraw/images/online-chess.png)
 

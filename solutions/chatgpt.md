@@ -15,7 +15,7 @@ patterns: server-sent events (SSE); LLM inference serving; Redis Streams token l
 
 A chat service that streams LLM responses over SSE: inference workers append tokens to a per-run Redis Stream, so any stateless Chat Service instance can resume a dropped connection from the last-seen entry.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · server-sent events (SSE) · message queue · worker pool · LLM inference serving · Redis Streams token log (resumable stream) · priority / tier-aware queue
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · server-sent events (SSE) · message queue · worker pool · LLM inference serving · Redis Streams token log (resumable stream) · priority / tier-aware queue
 
 [![ChatGPT architecture diagram](../excalidraw/images/chatgpt.png)](../excalidraw/images/chatgpt.png)
 

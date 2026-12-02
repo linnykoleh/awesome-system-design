@@ -13,9 +13,9 @@ patterns: fan-out on write; fan-out on read; pre-signed URLs
 
 # Design Instagram
 
-Lets 500M DAU post photos and videos, follow people and load a chronological feed in under 500 ms by uploading media straight to S3 with pre-signed URLs and precomputing feeds with a hybrid fan-out: on write for users under 100k followers, on read for celebrities.
+Lets 500M DAU post photos and videos, follow people and load a chronological feed, with a feed latency target under 500 ms. Media is uploaded straight to S3 with pre-signed URLs, and feeds use a hybrid fan-out: on write for users under 100k followers, on read for celebrities.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · fan-out on write · fan-out on read · message queue · worker pool · sharding / partitioning · object storage · pre-signed URLs · chunked / multipart upload · media transcoding pipeline · CDN
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · fan-out on write · fan-out on read · message queue · worker pool · sharding / partitioning · object storage · pre-signed URLs · chunked / multipart upload · media transcoding pipeline · CDN
 
 [![Instagram architecture diagram](../excalidraw/images/instagram.png)](../excalidraw/images/instagram.png)
 

@@ -3,7 +3,7 @@ title: Design a Distributed Cache
 short: Distributed Cache
 category: infrastructure
 board: distributed_cache
-patterns: consistent hashing; LRU eviction (HashMap + linked list); hot key replication with key suffixes
+patterns: consistent hashing; LRU eviction; hot key replication with key suffixes
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: consistent hashing; LRU eviction (HashMap + linked list); hot key repl
 
 A key-value cache holding up to 1TB at 100k requests per second with sub-10ms get/set, built from LRU cache nodes placed by consistent hashing, asynchronously replicated, with hot keys spread across nodes by key suffixes.
 
-**Patterns:** consistent hashing · sharding / partitioning · read replicas · replication & failover · scheduler / delayed jobs · LRU eviction (HashMap + linked list) · TTL expiration · gossip-based peer-to-peer replication · hot key replication with key suffixes · write batching · client-side connection pooling
+**Patterns:** consistent hashing · sharding / partitioning · read replicas · replication & failover · scheduler / delayed jobs · LRU eviction · TTL expiration · gossip-based peer-to-peer replication · hot key replication with key suffixes · write batching · client-side connection pooling
 
 [![Distributed Cache architecture diagram](../excalidraw/images/distributed_cache.png)](../excalidraw/images/distributed_cache.png)
 

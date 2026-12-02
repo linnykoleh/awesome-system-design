@@ -3,7 +3,7 @@ title: Design a User Data Deletion Service
 short: User Data Deletion Service
 category: infrastructure
 board: delete_users_data
-patterns: pub/sub; idempotency keys; data retention / deletion (GDPR)
+patterns: pub/sub; idempotency keys; data retention / deletion
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -13,9 +13,9 @@ patterns: pub/sub; idempotency keys; data retention / deletion (GDPR)
 
 # Design a User Data Deletion Service
 
-A stateless deletion service records a deletion task with per-service subtasks and fans the request out over a queue (delete\_user / delete\_user\_response topics) to every service that holds user data, so a user can erase all their data within 30 days and check the task status by id.
+A stateless deletion service records a deletion task with per-service subtasks and fans the request out over a queue (delete\_user / delete\_user\_response topics) to every service that holds user data; a user can erase all their data within 30 days and check the task status by id.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · message queue · pub/sub · idempotency keys · data retention / deletion (GDPR) · soft delete
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · message queue · pub/sub · idempotency keys · data retention / deletion · soft delete
 
 [![User Data Deletion Service architecture diagram](../excalidraw/images/delete_users_data.png)](../excalidraw/images/delete_users_data.png)
 
@@ -84,8 +84,6 @@ A stateless deletion service records a deletion task with per-service subtasks a
 ### Unresponsive services
 
 **Decision:** If one of the services does not respond in a reasonable time, the data should be deleted manually.
-
-**Why:** Written as a note on the diagram; no further reasoning given.
 
 ### Duplicate deletion requests
 

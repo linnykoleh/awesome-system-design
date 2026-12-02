@@ -15,7 +15,7 @@ patterns: WebSockets; pub/sub; OT / CRDT
 
 A real-time whiteboard collaboration platform where stateful WebSocket servers share board operations through per-board Redis Pub/Sub channels, persist them asynchronously via an event stream and workers, and offload media to blob storage through pre-signed multipart uploads.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · CDN · WebSockets · pub/sub · event streaming (Kafka) · worker pool · object storage · pre-signed URLs · chunked / multipart upload · OT / CRDT · sticky sessions
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · CDN · WebSockets · pub/sub · event streaming · worker pool · object storage · pre-signed URLs · chunked / multipart upload · OT / CRDT · sticky sessions
 
 [![Miro architecture diagram](../excalidraw/images/miro.png)](../excalidraw/images/miro.png)
 

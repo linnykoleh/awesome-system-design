@@ -15,7 +15,7 @@ patterns: message queue; dead-letter queue; retries with backoff
 
 Crawling and parsing are split by queues: crawlers pull URLs from a frontier queue, fetch pages politely (Redis rate limiting and DNS cache), dedupe by HTML hash and store raw HTML in S3, while auto-scaled parsers extract text and new URLs, aiming to cover 10B pages in 5 days with retries, exponential backoff and a dead-letter queue.
 
-**Patterns:** message queue · dead-letter queue · retries with backoff · deduplication / exactly-once · rate limiting · object storage · sharding / partitioning · worker pool · DNS caching · crawl depth limit (crawler traps)
+**Patterns:** message queue · dead-letter queue · retries with backoff · deduplication · rate limiting · object storage · sharding / partitioning · worker pool · DNS caching · crawl depth limit (crawler traps)
 
 [![Web Crawler architecture diagram](../excalidraw/images/web-crawler.png)](../excalidraw/images/web-crawler.png)
 
@@ -102,8 +102,6 @@ Crawling and parsing are split by queues: crawlers pull URLs from a frontier que
 ### Fault tolerance
 
 **Decision:** Retry failed crawls with exponential backoff; move a URL to the dead-letter queue on the 5th attempt.
-
-**Why:** Written on the diagram; tied to the fault-tolerant NFR.
 
 ### Efficiency: no repeated work
 

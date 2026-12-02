@@ -13,9 +13,9 @@ patterns: stream processing; sharding / partitioning; pre-aggregation by time wi
 
 # Design Top K Most Viewed Videos
 
-A top-K most viewed videos service where view events are aggregated and streamed through Kafka into hour, day and month view tables in a database sharded by videoId, and a cron job precomputes top-K results per time window into Redis for fast reads.
+A top-K most viewed videos service where view events are aggregated and streamed through Kafka into hour, day and month view tables in a database sharded by videoId, and a cron job precomputes top-K results per time window into Redis, which serves reads.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · event streaming (Kafka) · stream processing · sharding / partitioning · scheduler / delayed jobs · precomputed results cache (Redis, TTL) · pre-aggregation by time window
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · event streaming · stream processing · sharding / partitioning · scheduler / delayed jobs · precomputed results cache (Redis, TTL) · pre-aggregation by time window
 
 [![Top K Most Viewed Videos architecture diagram](../excalidraw/images/top-k.png)](../excalidraw/images/top-k.png)
 

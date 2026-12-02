@@ -13,9 +13,9 @@ patterns: distributed lock; two-phase reservation (reserve -> confirm); virtual 
 
 # Design Ticketmaster
 
-Ticket booking is a two-phase reserve -> confirm process guarded by a Redis distributed lock with a 10-minute TTL to prevent double booking, while search and event views stay fast and highly available through Elasticsearch fed by CDC, an LRU Redis cache, a CDN, and a virtual waiting queue for very popular events.
+Two-phase reserve -> confirm booking with a Redis ticket lock (10-minute TTL); search through Elasticsearch fed by CDC, an LRU Redis cache for events, a CDN for statics and a virtual waiting queue for very popular events.
 
-**Patterns:** API gateway · rate limiting · authentication & authorization (JWT/OAuth) · CDN · cache-aside cache · search index (inverted index) · change data capture (CDC) · distributed lock · two-phase reservation (reserve -> confirm) · virtual waiting queue · third-party payment integration (webhooks) · WebSockets · server-sent events (SSE)
+**Patterns:** API gateway · rate limiting · authentication & authorization · CDN · LRU cache · search index · change data capture (CDC) · distributed lock · two-phase reservation (reserve -> confirm) · virtual waiting queue · third-party payment integration · WebSockets · server-sent events (SSE)
 
 [![Ticketmaster architecture diagram](../excalidraw/images/ticketmaster.png)](../excalidraw/images/ticketmaster.png)
 
@@ -108,35 +108,31 @@ Ticket booking is a two-phase reserve -> confirm process guarded by a Redis dist
 
 ## Deep dives & trade-offs
 
-### No double booking
+### Booking
 
 **Decision:** Two-phase booking (reserve, then confirm) with a ticket distributed lock in Redis: {ticketId: true} with TTL 10m; single-threaded Redis.
 
-### Fast search
+### Search
 
 **Decision:** Search service backed by Elasticsearch, kept in sync from the main database by CDC.
 
-### Read-heavy event views
+### Event views
 
 **Decision:** Cache for events (Redis, LRU) in front of the Event service; CDN for statics (images, js).
 
-### Surges for popular events
+### Very popular events
 
 **Decision:** Virtual waiting queue in front of the Booking service.
 
-**Why:** Used for very popular events (stated on the diagram), matching the requirement to handle surges.
+**Why:** Written on the diagram: "Used for very popular events".
 
 ### Real-time seat updates
 
 **Decision:** Use WebSockets/SSE for real-time seat updates.
 
-**Why:** Written as a note; no reasoning given.
-
 ### Payment
 
 **Decision:** Booking service sends the purchase to a third-party payment service (Stripe), which responds through a callback URL.
-
-**Why:** Shown on the diagram although purchasing is listed as out of scope.
 
 ## Related fundamentals
 

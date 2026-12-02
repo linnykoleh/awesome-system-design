@@ -13,11 +13,11 @@ patterns: cache-aside cache; distributed lock; cache warming and refresh-ahead
 
 # Design an IP Access Control Gateway
 
-A gateway-side IP checker that blocks government-banned IPs with HTTP 403 and keeps latency low by caching each IP verdict in replicated Redis for 5 hours, pre-warming and refreshing it asynchronously.
+A gateway-side IP checker that blocks government-banned IPs with HTTP 403; each IP verdict is cached in replicated Redis for 5 hours, and the cache is pre-warmed and refreshed asynchronously.
 
 **Context:** Government provides an API to check the IP. A social media company operates in many countries; a country's policy forces every business to check every IP address against a government-provided list of banned addresses. If banned, do not allow processing; if OK, allow.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · cache-aside cache · distributed lock · replication & failover · cache warming and refresh-ahead
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · cache-aside cache · distributed lock · replication & failover · cache warming and refresh-ahead
 
 [![IP Access Control Gateway architecture diagram](../excalidraw/images/ip-access-control-gateway.png)](../excalidraw/images/ip-access-control-gateway.png)
 

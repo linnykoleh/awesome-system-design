@@ -3,7 +3,7 @@ title: Design an Alert Notification System
 short: Alert Notification System
 category: infrastructure
 board: alert_notification_system
-patterns: message queue; deduplication / exactly-once; escalation policy / on-call scheduling
+patterns: message queue; deduplication; escalation policy / on-call scheduling
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -13,9 +13,9 @@ patterns: message queue; deduplication / exactly-once; escalation policy / on-ca
 
 # Design an Alert Notification System
 
-Delivers every alert from a customer's agent to the right on-call engineer within 10-15 s by enqueueing alerts on a partitioned queue, deduplicating them in Redis, and driving ACK-or-escalate logic with a delay queue and durable timers.
+Delivers alerts from a customer's agent to the on-call engineer, with a latency target of 10-15 s. Alerts are enqueued on a partitioned queue and deduplicated in Redis, and ACK-or-escalate logic runs on a delay queue and durable timers.
 
-**Patterns:** load balancer · API gateway · rate limiting · authentication & authorization (JWT/OAuth) · message queue · sharding / partitioning · deduplication / exactly-once · dead-letter queue · scheduler / delayed jobs · change data capture (CDC) · escalation policy / on-call scheduling
+**Patterns:** load balancer · API gateway · rate limiting · authentication & authorization · message queue · sharding / partitioning · deduplication · dead-letter queue · scheduler / delayed jobs · change data capture (CDC) · escalation policy / on-call scheduling
 
 [![Alert Notification System architecture diagram](../excalidraw/images/alert_notification_system.png)](../excalidraw/images/alert_notification_system.png)
 

@@ -15,7 +15,7 @@ patterns: time-series storage; stream processing; rollup / downsampling
 
 A metrics monitoring and alerting system that takes 5M metrics per second from batching agents on 500k servers through Kafka into a time-series database with rollups, serves PromQL dashboard queries through a Redis-cached query service, and fires alerts from both a cron-based alerts service and a real-time Flink path.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · event streaming (Kafka) · time-series storage · stream processing · scheduler / delayed jobs · observability (metrics, logs, alerts) · query response cache (Redis) · rollup / downsampling · client-side batching agent
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · event streaming · time-series storage · stream processing · scheduler / delayed jobs · observability (metrics, logs, alerts) · query response cache (Redis) · rollup / downsampling · client-side batching agent
 
 [![Metrics Monitoring System architecture diagram](../excalidraw/images/metrics-monitoring.png)](../excalidraw/images/metrics-monitoring.png)
 

@@ -3,7 +3,7 @@ title: Design an Online Auction
 short: Online Auction
 category: marketplaces
 board: online-auction
-patterns: event streaming (Kafka); pessimistic locking; server-sent events (SSE)
+patterns: event streaming; pessimistic locking; server-sent events (SSE)
 -->
 <!-- BEGIN GENERATED: breadcrumb -->
 
@@ -15,7 +15,7 @@ patterns: event streaming (Kafka); pessimistic locking; server-sent events (SSE)
 
 Bids go through a producer into Kafka partitioned by auctionId for durability and per-auction ordering; the Bid Service consumes them and keeps strong consistency by locking one auction row and comparing against a stored maxBidPrice, then pushes new max bids to viewers over SSE, with Redis Pub/Sub broadcasting bids across Bid Service instances to support 10M concurrent auctions.
 
-**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization (JWT/OAuth) · sharding / partitioning · event streaming (Kafka) · message queue · pessimistic locking · denormalization · server-sent events (SSE) · pub/sub
+**Patterns:** API gateway · load balancer · rate limiting · authentication & authorization · sharding / partitioning · event streaming · message queue · pessimistic locking · denormalization · server-sent events (SSE) · pub/sub
 
 [![Online Auction architecture diagram](../excalidraw/images/online-auction.png)](../excalidraw/images/online-auction.png)
 
