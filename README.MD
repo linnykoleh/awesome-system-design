@@ -51,7 +51,7 @@
 
 ### 🎬 Videos:
 
-- [x] [!!! Most Tech Interview Prep is GARBAGE. (From a Principal Engineer at Amazon)](https://www.youtube.com/watch?v=0Z9RW_hhUT4&ab_channel=ALifeEngineered)
+- [x] [Most Tech Interview Prep is GARBAGE. (From a Principal Engineer at Amazon)](https://www.youtube.com/watch?v=0Z9RW_hhUT4&ab_channel=ALifeEngineered)
 - [x] [System Design Interview – An insider's Guide discussion](https://youtube.com/playlist?list=PLlghaO_0b1OcY4yfpwGUOcFlnU7LpIkhC&si=Y7OqweK6rEgtaZUw)
 - [x] [Videos System Design for Interviews and Beyond videos](https://www.youtube.com/c/SystemDesignInterview/videos)
 - [x] [System design playlist #1 on YouTube](https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX)
@@ -146,8 +146,7 @@
 
 ## 🌐 Navigation:
 
-- [A Senior Engineer's Guide to the System Design Interview](#a-senior-engineers-guide-to-the-system-design-interview)
-  - [System Design Interview Requirements](#system-design-interview-requirements)
+- [System Design Requirements](#system-design-requirements)
 - [Microservices Design Patterns](#microservices-design-patterns)
 - [System Design Blueprint: The Ultimate Guide](#system-design-blueprint-the-ultimate-guide)
   - [High Load Applications Architecture](#high-load-applications-architecture)
@@ -223,7 +222,7 @@
   - [Storages Physics](#storages-physics)
   - [Backups](#backups)
   - [Patterns](#patterns)
-- [System Design Interview Questions](#system-design-interview-questions)
+- [System Design Questions](#system-design-interview-questions)
   - [Design Rate Limiter #1](#design-rate-limiter-1)
   - [Design Rate Limiter #2](#design-rate-limiter-2)
   - [Desing Consistent hashing](#desing-consistent-hashing)
@@ -264,7 +263,6 @@
   - [Design instagram #2](#design-instagram-2)
   - [Instagram stories system](#instagram-stories-system)
 - [Cloud design patterns](#cloud-design-patterns)
-- [Five common system design interview mistakes](#five-common-system-design-interview-mistakes)
 
 ---
 
@@ -272,70 +270,7 @@
 
 ---
 
-## [A Senior Engineer's Guide to the System Design Interview](https://interviewing.io/guides/system-design-interview)
-
-### Part 1:
-
-- Do not panic!
-- Don’t think like a coder. Think like a `Tech Lead`.
-  - During the interview, you’ll spend an hour playing the role of a `Tech Lead`, so just pretend that the interviewer is a junior engineer who will be implementing your design.
-- There are no optimal solutions in system design interviews.
-- It’s your responsibility to leave breadcrumbs for the interviewer to `go where you want them to go`. That way you have them walk you down the road where you are at your best
-- You do not need to display deep expertise in the given problem domain. 
-- Interviewers want to see that you have a broad, base-level understanding of system design fundamentals.
-- Interviewers want to engage you in a back-and-forth conversation about problem constraints and parameters, so avoid making assumptions about the prompt.
-- Interviewers are not looking for specific answers with ironclad certainty. They want to see well-reasoned, qualified decisions based on engineering trade-offs.
-- Interviewers are not looking for a predefined path from the beginning to end of the problem. They want to see the unique direction your experience and decisions take them.
-- Interviewers seek a holistic view of a system and its users.
-- `Communicate honestly` about what you know and what you don’t.
-- For senior role, it’s a good sign if you direct more of the interview
-- A common failure point occurs when candidates don’t make decisions
-- Not being familiar with specific databases or other components is fine. Be smart and don’t say brand names just for the sake of saying them.
-  - _"I’m going to use Cassandra ..."_ unless you are VERY familiar with that, because the next question will be: _"Why Cassandra and not some_other_db?"_
-  - _"I will use Kafka ..."_ unless you’re prepared to explain how Kafka works. Don’t say _"I will use Kafka"_ unless you are prepared to talk about other types of queues, because they may ask you: _"Oh, Kafka, interesting choice. Why that instead of [some other queue]?"_
-
-### Part 2:
-
-- There’s no right way to design a system.
-- If the interviewer interrupts you, it's probably because you’re going off track.
-- It’s fine if the interviewer asks you questions, but it’s a bad sign if the interviewer starts telling you how to do things.
-- It's more important to cover everything broadly than it is to explain every small thing in detail.
-- Whatever decision you make, explain why. In a system design interview, why is more important than what. For anything you say, be prepared to explain why.
-- Mock interviews with different types of interviewers are `the best solution we’ve found to refining your communication skills`, or working with a dedicated coach who can get to know you (and your areas of expertise and improvement) very well.
-- There is no strictly wrong answer for which database to use, as long as you can justify yourself and demonstrate an understanding of the alternative options.
-
-### Part 3:
-
-- You should start with the functional requirements first—that is, the core product features and use cases that the system needs to support.
-- What makes these questions difficult or complicated is not the fact that they are inherently complicated. It's because the interviewer intentionally chooses to withhold information. Information that you can only get if you ask the right questions.
-- Treat the system as a black box. No thinking about design, implementation, or pretty much anything technical. The sole goal of this first step is to specify what needs to be built. Not how. Not the scale. Focus on the “what.”
-- Consider mutability.  Can tweets be edited after they’re published? Can tweets be deleted?
-  - It might sound like a small detail at first, but `mutability can limit our ability` to use caching in our design
-- Your interviewer cares less about your decisions, and more about whether you are able to talk about the trade-offs (positives and negatives) of your decisions
-- We measure availability by the percentage of the time the system is up and running. A common goal is to aim for five nines, i.e., 99.999% availability—that’s less than 6 minutes of downtime a year.
-- Whenever there is user-generated code execution involved (aka low trust code), running it in isolation should be a non-functional security requirement.
-- Want speed, use a cache. Want availability, put in some redundancy. Want fast reads to db, use a read replica. Want fast writes to db, use sharding.
-- Consider using caching when all three of these are true:
-  - Computing the result is costly
-  - Once computed, the result tends to not change very often (or at all)
-  - The objects we are caching are read often
-
-### Part 4:
-
-- System Design problems are almost always easier in the immutable case (compared to the mutable one).
-- `How to Get Yourself Unstuck – Tip #1` - To simplify the problem, think about the data in the problem as immutable. You can choose to add mutability back in later after you have an initial working design.
-- `How to Get Yourself Unstuck – Tip #2` - Ask your interviewer: “Are there any important requirements you have in mind that I’ve overlooked?”
-- `How to Get Yourself Unstuck – Tip #3` - Ask your interviewer if they’d like to see some calculations before jumping in and starting them—you might be able to skip these entirely if the interviewer doesn’t care about it!
-- `How to Get Yourself Unstuck – Tip #4` - Follow these rough guides to get the basic estimates for any system
-  - `Storage` Estimation: Storage = daily data used by 1 user * DAU count * length of time to store data
-  - `Bandwidth` Estimation: Bandwidth per second = (daily data used by 1 user * DAU count ) / total seconds in a day
-- `How to Get Yourself Unstuck – Tip #5` “Would it be fine if the data in my system was occasionally wrong for a split second or so?” 
-  - If the answer is **yes**, then you probably want `eventual consistency`. 
-  - If the answer is **no**, then you’re looking for a `strong consistency` called linearizability.
-
----
-
-## System Design interview requirements
+## System Design requirements
 
 > Do not jump right in to give a solution. Slow down.
 > Think deeply and ask questions to clarify requirements and assumptions.
@@ -648,7 +583,7 @@
 
 ---
 
-## System Design Interview Cheat Sheet
+## System Design Cheat Sheet
 
 ### Architecture, Tradeoffs, Scalability
 
@@ -2884,7 +2819,7 @@ WHERE seat_id = 'A15'
 ---
 
 
-# System Design Interview Questions
+# System Design Questions
 
 ---
 
@@ -5639,11 +5574,5 @@ Response:
 ## Cloud design patterns
 
 ![sys_des_practices.png](images/system.design.1/sys_des_practices.png)
-
----
-
-## Five common system design interview mistakes
-
-![Five common system design interview mistakes.png](./images/system.design.3/Five_common_system_design_interview_mistakes.png)
 
 ---
