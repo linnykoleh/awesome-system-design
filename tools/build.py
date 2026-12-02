@@ -15,6 +15,7 @@ import html
 import os
 import posixpath
 import re
+import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
@@ -59,14 +60,30 @@ def patterns_line(markdown: str) -> list[str]:
 
 
 def markdown_files(root: Path) -> list[str]:
-    """Repository-relative POSIX paths of all Markdown files, hidden folders skipped."""
+    """Repository-relative POSIX paths of all Markdown files, hidden folders skipped.
+
+    In a git checkout, files that git ignores (local notes) are left out, so local runs match CI.
+    """
     found = []
     for folder, dirs, files in os.walk(root):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d != "__pycache__")
         for name in sorted(files):
             if name.lower().endswith(".md"):
                 found.append(Path(folder, name).relative_to(root).as_posix())
-    return found
+    known = git_files(root)
+    return [rel for rel in found if rel in known] if known is not None else found
+
+
+def git_files(root: Path) -> set[str] | None:
+    """Tracked and untracked-but-not-ignored files of a git checkout at `root`, or None outside one."""
+    if not (root / ".git").exists():
+        return None
+    try:
+        result = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "-co", "--exclude-standard"],
+                                capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return set(result.stdout.decode("utf-8").split("\0")) - {""}
 
 
 def folder_pages(files: list[str], folder: str) -> list[str]:
@@ -296,6 +313,8 @@ def ensure_blocks(page: str, text: str) -> str:
 
 def render(repo: Repo, page: str) -> str:
     """The page with its generated blocks filled in."""
+    for line, message in mdlib.marker_errors(repo.text[page]):
+        raise BuildError(f"{page}:{line}: {message}")
     text = ensure_blocks(page, repo.text[page])
     names = mdlib.block_names(text)
     for name in names:

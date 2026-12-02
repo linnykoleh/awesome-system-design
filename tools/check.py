@@ -82,7 +82,7 @@ class Checker:
             target = self.check_link(page, item)
             if target and item.kind in ("image", "src") and target.startswith("images/") and borrowed is None:
                 borrowed = (item.line, target)
-        if borrowed and OWN_MARKER not in text and not SOURCE_RE.search(masked):
+        if borrowed and OWN_MARKER not in mdlib.mask_code(text, comments=False) and not SOURCE_RE.search(masked):
             self.error(page, borrowed[0], f"embeds {borrowed[1]} but has no 'Source:' note or {OWN_MARKER} marker")
 
     def check_link(self, page: str, item: mdlib.Link) -> str | None:
@@ -108,7 +108,7 @@ class Checker:
                 return None
         fragment = urllib.parse.unquote(parts.fragment)
         if fragment and target in self.text and fragment not in self.anchors(target):
-            self.error(page, item.line, f"missing anchor #{fragment} in {item.target or page}")
+            self.error(page, item.line, f"missing anchor #{fragment} in {target}")
         return target
 
     def check_images(self) -> None:

@@ -31,10 +31,10 @@ class CheckTest(unittest.TestCase):
 
     def test_missing_file_folder_and_anchor(self):
         errors = self.page("# Other\n\n[a](page.md#missing)\n[b](nothing.md)\n[c](../notes)\n[d](#nope)\n")
-        self.assertError(errors, "notes/other.md:3:", "page.md#missing")
+        self.assertError(errors, "notes/other.md:3:", "missing anchor #missing in notes/page.md")
         self.assertError(errors, "notes/other.md:4:", "nothing.md")
         self.assertError(errors, "notes/other.md:5:", "folder")
-        self.assertError(errors, "notes/other.md:6:", "#nope")
+        self.assertError(errors, "notes/other.md:6:", "missing anchor #nope in notes/other.md")
         self.assertEqual(len(errors), 4, errors)
 
     def test_image_over_4_mb_is_an_error(self):
@@ -58,6 +58,8 @@ class CheckTest(unittest.TestCase):
         self.assertError(self.page("# Other" + body), "notes/other.md", "Source")
         self.assertEqual(self.page("# Other\n\n> [!NOTE]\n> Source: a book." + body), [])
         self.assertEqual(self.page("<!-- origin: own -->\n# Other" + body), [])
+        quoted = self.page("# Other\n\nUse `<!-- origin: own -->` on own pages." + body)
+        self.assertError(quoted, "notes/other.md", "Source")
 
     def test_affiliate_tag_is_an_error(self):
         errors = self.page("# Other\n\n[Book](https://www.amazon.com/dp/123?tag=abc)\n")

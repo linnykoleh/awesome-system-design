@@ -1,7 +1,7 @@
 import unittest
 
 import fixture  # noqa: F401  (puts tools/ on sys.path)
-from mdlib import anchors_for, heading_plain_text, iter_links, read_meta, replace_block, slugify
+from mdlib import anchors_for, heading_plain_text, iter_links, marker_errors, read_meta, replace_block, slugify
 
 
 class SlugifyTest(unittest.TestCase):
@@ -33,6 +33,15 @@ class AnchorsTest(unittest.TestCase):
         text = '# Page\n\n<a name="old-x"></a>\n<p id="other">x</p>\n'
         self.assertEqual(anchors_for(text), {"page", "old-x", "other"})
 
+    def test_every_html_anchor_attribute_counts(self):
+        text = '<a name="two" id="three"></a>\n<a data-id="no" title="id=no" name=bare></a>\n'
+        self.assertEqual(anchors_for(text), {"two", "three", "bare"})
+
+    def test_indented_fences_in_list_items_are_code(self):
+        text = "# Real\n\n- item\n\n    ```sh\n    # comment\n    [x](inside.md)\n    ```\n"
+        self.assertEqual(anchors_for(text), {"real"})
+        self.assertEqual(list(iter_links(text)), [])
+
     def test_closing_hashes_and_indent(self):
         self.assertEqual(anchors_for("  ## Title ##\n#NoSpace\n"), {"title"})
 
@@ -59,6 +68,11 @@ class LinksTest(unittest.TestCase):
             ("with space.md", 9, "link"),
         ])
 
+    def test_every_html_url_attribute_counts(self):
+        found = [(link.target, link.kind) for link in iter_links('<img src="a.png" srcset="b.png 2x, c.png 3x">\n'
+                                                                  '<img src=noquote.png alt="src=no.png">\n')]
+        self.assertEqual(found, [("a.png", "src"), ("b.png", "src"), ("c.png", "src"), ("noquote.png", "src")])
+
     def test_reference_definitions(self):
         found = [(link.target, link.line) for link in iter_links("Text\n\n[ref]: https://example.com/x\n")]
         self.assertEqual(found, [("https://example.com/x", 3)])
@@ -83,6 +97,13 @@ class ReplaceBlockTest(unittest.TestCase):
         self.assertEqual(out, ("a\n<!-- BEGIN GENERATED: x -->\n\nnew\n\n<!-- END GENERATED: x -->\n"
                                "<!-- BEGIN GENERATED: y -->\nkeep\n<!-- END GENERATED: y -->\n"))
         self.assertEqual(replace_block(out, "x", "new"), out)
+
+    def test_unpaired_markers_are_reported(self):
+        begin, end = "<!-- BEGIN GENERATED: a -->", "<!-- END GENERATED: a -->"
+        self.assertEqual(marker_errors(f"{begin}\nx\n{end}\n`{end}`\n"), [])
+        self.assertEqual(marker_errors(f"x\n{begin}\nx\n"), [(2, "generated block 'a' has no END marker")])
+        self.assertEqual(marker_errors(f"x\n\n{end}\n"), [(3, "END marker of generated block 'a' has no BEGIN marker")])
+        self.assertEqual(len(marker_errors(f"{begin}\n<!-- BEGIN GENERATED: b -->\n<!-- END GENERATED: b -->\n")), 1)
 
     def test_missing_markers(self):
         with self.assertRaises(KeyError):

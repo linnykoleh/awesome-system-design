@@ -12,13 +12,15 @@ from typing import Iterator, NamedTuple
 BEGIN = "<!-- BEGIN GENERATED: {} -->"
 END = "<!-- END GENERATED: {} -->"
 BLOCK_RE = re.compile(r"<!-- BEGIN GENERATED: ([\w-]+) -->(.*?)<!-- END GENERATED: \1 -->", re.S)
+MARKER_RE = re.compile(r"<!-- (BEGIN|END) GENERATED: ([\w-]+) -->")
 
-FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")  # any indent: fences nested in list items count too
 HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 CODE_SPAN_RE = re.compile(r"(?<!`)(`+)(?!`)((?:(?!\n[ \t]*\n).)+?)(?<!`)\1(?!`)", re.S)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
-HTML_ANCHOR_RE = re.compile(r"<[a-zA-Z][^>]*?\s(?:name|id)\s*=\s*[\"']([^\"']+)[\"']")
-HTML_URL_RE = re.compile(r"<[a-zA-Z][^>]*?\s(href|src|srcset)\s*=\s*[\"']([^\"']*)[\"']")
+HTML_ATTR = r"""\s+([^\s"'=<>/`]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?"""
+HTML_TAG_RE = re.compile(r"<[a-zA-Z][\w-]*((?:" + HTML_ATTR + r")*)\s*/?>")
+HTML_ATTR_RE = re.compile(HTML_ATTR)
 INLINE_LINK_RE = re.compile(
     r"(!?)\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]"  # [text] with one level of nested brackets
     r"\(\s*(<[^<>\n]*>|(?:[^()\s]|\([^()\s]*\))*)"  # target, optionally in <...>
@@ -63,6 +65,19 @@ def _strip_inline(text: str) -> str:
     text = re.sub(r"(?<!\w)([*_])(?!\s)(.+?)(?<!\s)\1(?!\w)", r"\2", text)
     text = re.sub(r"\\([!-/:-@\[-`{-~])", r"\1", text)
     return html.unescape(text)
+
+
+def html_attributes(text: str) -> Iterator[tuple[str, str, int]]:
+    """(lower-case name, unescaped value, offset of the value) of every attribute of every HTML start tag."""
+    for tag in HTML_TAG_RE.finditer(text):
+        for attr in HTML_ATTR_RE.finditer(text, tag.start(1), tag.end(1)):
+            value = attr.group(2)
+            if value is None:
+                continue
+            start = attr.start(2)
+            if value[0] in "\"'":
+                value, start = value[1:-1], start + 1
+            yield attr.group(1).lower(), html.unescape(value), start
 
 
 def code_lines(lines: list[str]) -> list[bool]:
@@ -123,7 +138,7 @@ def anchors_for(markdown: str) -> set[str]:
             counts[base] = n
             slug = f"{base}-{n}"
         emitted.add(slug)
-    emitted.update(HTML_ANCHOR_RE.findall(mask_code(markdown)))
+    emitted.update(value for name, value, _ in html_attributes(mask_code(markdown)) if name in ("name", "id") and value)
     return emitted
 
 
@@ -143,13 +158,12 @@ def iter_links(markdown: str) -> Iterator[Link]:
     scan(0, len(text))
     for m in REF_DEF_RE.finditer(text):
         found.append((m.start(1), m.group(1).strip("<>"), "link"))
-    for m in HTML_URL_RE.finditer(text):
-        attr, value = m.group(1), html.unescape(m.group(2))
+    for attr, value, start in html_attributes(text):
         if attr == "srcset":
             for part in filter(None, (p.strip() for p in value.split(","))):
-                found.append((m.start(2), part.split()[0], "src"))
-        else:
-            found.append((m.start(2), value, attr))
+                found.append((start, part.split()[0], "src"))
+        elif attr in ("href", "src"):
+            found.append((start, value, attr))
     for offset, target, kind in sorted(found, key=lambda f: f[0]):
         yield Link(target, text.count("\n", 0, offset) + 1, kind)
 
@@ -183,6 +197,26 @@ def meta_end(markdown: str) -> int:
 def block_names(markdown: str) -> list[str]:
     """Names of the generated blocks in a file, in order (markers shown inside code do not count)."""
     return [m.group(1) for m in BLOCK_RE.finditer(mask_code(markdown, comments=False))]
+
+
+def marker_errors(markdown: str) -> list[tuple[int, str]]:
+    """(line, message) for generated markers that do not pair up as BEGIN ... END of the same name."""
+    text = mask_code(markdown, comments=False)
+    errors, open_block = [], None
+    line_of = lambda m: text.count("\n", 0, m.start()) + 1  # noqa: E731
+    for m in MARKER_RE.finditer(text):
+        kind, name = m.groups()
+        if kind == "BEGIN":
+            if open_block:
+                errors.append((open_block[1], f"generated block {open_block[0]!r} has no END marker"))
+            open_block = (name, line_of(m))
+        elif open_block and open_block[0] == name:
+            open_block = None
+        else:
+            errors.append((line_of(m), f"END marker of generated block {name!r} has no BEGIN marker"))
+    if open_block:
+        errors.append((open_block[1], f"generated block {open_block[0]!r} has no END marker"))
+    return errors
 
 
 def replace_block(text: str, name: str, body: str) -> str:

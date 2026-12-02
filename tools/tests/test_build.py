@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,6 +108,35 @@ class BuildTest(unittest.TestCase):
         fixture.write(self.root, "notes.md", fixture.block("nav") + "\n")
         with self.assertRaisesRegex(build.BuildError, "notes.md:1: .*section"):
             build.run(self.root)
+
+    def test_unpaired_markers_fail(self):
+        build.run(self.root)
+        page = self.root / "fundamentals/caching.md"
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text.replace("<!-- END GENERATED: breadcrumb -->", "", 1), encoding="utf-8")
+        with self.assertRaisesRegex(build.BuildError, "fundamentals/caching.md:1: .*'breadcrumb' has no END"):
+            build.run(self.root)
+        self.assertNotIn("Text.\n\n<!-- BEGIN GENERATED: breadcrumb", page.read_text(encoding="utf-8"))
+        page.write_text(text.replace("<!-- BEGIN GENERATED: nav -->", "", 1), encoding="utf-8")
+        with self.assertRaisesRegex(build.BuildError, "fundamentals/caching.md:\\d+: END marker .*'nav'"):
+            build.run(self.root, check=True)
+        readme = self.root / "README.MD"
+        readme.write_text(readme.read_text(encoding="utf-8").replace("<!-- END GENERATED: solutions-gallery -->", ""),
+                          encoding="utf-8")
+        page.write_text(text, encoding="utf-8")
+        with self.assertRaisesRegex(build.BuildError, "README.MD:\\d+: .*'solutions-gallery' has no END"):
+            build.run(self.root, check=True)
+
+    def test_git_ignored_files_are_skipped(self):
+        if shutil.which("git") is None:
+            self.skipTest("git is not installed")
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        fixture.write(self.root, ".gitignore", "notes/\n")
+        fixture.write(self.root, "notes/local.md", "<!-- BEGIN GENERATED: mystery -->\n")
+        files = build.markdown_files(self.root)
+        self.assertNotIn("notes/local.md", files)
+        self.assertIn("README.MD", files)
+        build.run(self.root)
 
 
 if __name__ == "__main__":
