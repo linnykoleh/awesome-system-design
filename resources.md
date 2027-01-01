@@ -68,6 +68,7 @@
 - [ ] [https://github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)
 - [ ] [https://github.com/karanpratapsingh/system-design](https://github.com/karanpratapsingh/system-design)
 - [ ] [https://github.com/charlax/professional-programming](https://github.com/charlax/professional-programming)
+- [ ] [https://github.com/clozo-ai/interview-prep-resources](https://github.com/clozo-ai/interview-prep-resources)
 
 ## ⚙️ Tech Blogs:
 
